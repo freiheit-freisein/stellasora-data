@@ -1,0 +1,361 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ロスレコ",
+  "description": "ロスレコの基礎ステータス・サブの音符・コア効果（突破ごと）・アシスト効果（Lvごと）の数値と出どころ。効果の説明文は入れない。",
+  "type": "object",
+  "required": [
+    "schema",
+    "items"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "license": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "description": "計算ツールの名札。一度付けたら変えない"
+          },
+          "ja": {
+            "type": "string"
+          },
+          "rarity": {
+            "enum": [
+              3,
+              4,
+              5
+            ]
+          },
+          "element": {
+            "enum": [
+              "Aqua",
+              "Ventus",
+              "Lux",
+              "Ignis",
+              "Terra",
+              "Umbra"
+            ]
+          },
+          "stats": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "values"
+              ],
+              "properties": {
+                "values": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number"
+                  }
+                },
+                "rank": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 6,
+                  "description": "その値のときの突破（1〜6 = I〜VI）"
+                },
+                "source": {
+                  "enum": [
+                    "game",
+                    "measured",
+                    "wiki_ja",
+                    "wiki_en",
+                    "interp",
+                    "calc",
+                    null
+                  ],
+                  "description": "game=ゲームの画面 / measured=実測 / wiki_ja・wiki_en=Wiki / interp=補間・推定 / calc=計算ツールに入っている値（出どころの記録なし） / null=分からない"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "sub": {
+            "type": "object",
+            "properties": {
+              "notes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "note",
+                    "lv"
+                  ],
+                  "properties": {
+                    "note": {
+                      "enum": [
+                        "strike",
+                        "luck",
+                        "burst",
+                        "vital",
+                        "focus",
+                        "dex",
+                        "ult",
+                        "aqua",
+                        "ventus",
+                        "lux",
+                        "ignis",
+                        "terra",
+                        "umbra"
+                      ]
+                    },
+                    "lv": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
+              "source": {
+                "enum": [
+                  "game",
+                  "measured",
+                  "wiki_ja",
+                  "wiki_en",
+                  "interp",
+                  "calc",
+                  null
+                ],
+                "description": "game=ゲームの画面 / measured=実測 / wiki_ja・wiki_en=Wiki / interp=補間・推定 / calc=計算ツールに入っている値（出どころの記録なし） / null=分からない"
+              }
+            },
+            "description": "サブに付けたとき、星ノ塔の探索開始時にもらえる音符"
+          },
+          "core": {
+            "type": "object",
+            "properties": {
+              "ja": {
+                "type": "string"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "e"
+                  ],
+                  "properties": {
+                    "e": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "k",
+                          "v"
+                        ],
+                        "properties": {
+                          "k": {
+                            "type": "string",
+                            "description": "効果の種類（素質の効果の分類と同じ）"
+                          },
+                          "to": {
+                            "type": "string",
+                            "description": "受け取る味方"
+                          },
+                          "el": {
+                            "enum": [
+                              "Aqua",
+                              "Ventus",
+                              "Lux",
+                              "Ignis",
+                              "Terra",
+                              "Umbra"
+                            ]
+                          },
+                          "stk": {
+                            "type": "number",
+                            "description": "重複できる数"
+                          },
+                          "v": {
+                            "type": "array",
+                            "items": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "off": {
+                      "type": "boolean",
+                      "description": "条件付き（既定では反映しない）"
+                    },
+                    "source": {
+                      "type": "array",
+                      "items": {
+                        "enum": [
+                          "game",
+                          "measured",
+                          "wiki_ja",
+                          "wiki_en",
+                          "interp",
+                          "calc",
+                          null
+                        ],
+                        "description": "game=ゲームの画面 / measured=実測 / wiki_ja・wiki_en=Wiki / interp=補間・推定 / calc=計算ツールに入っている値（出どころの記録なし） / null=分からない"
+                      },
+                      "description": "v の段階ごとの出どころ"
+                    },
+                    "missing": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "description": "v は突破 1〜6（I〜VI）の順"
+              }
+            }
+          },
+          "assists": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "ja": {
+                  "type": "string"
+                },
+                "notes": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "strike",
+                      "luck",
+                      "burst",
+                      "vital",
+                      "focus",
+                      "dex",
+                      "ult",
+                      "aqua",
+                      "ventus",
+                      "lux",
+                      "ignis",
+                      "terra",
+                      "umbra"
+                    ]
+                  },
+                  "description": "解放に要る音符"
+                },
+                "base": {
+                  "type": "integer",
+                  "description": "Lv1 の解放に要る音符のLv。Lv が1上がるごとに +15"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "e"
+                    ],
+                    "properties": {
+                      "e": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "k",
+                            "v"
+                          ],
+                          "properties": {
+                            "k": {
+                              "type": "string",
+                              "description": "効果の種類（素質の効果の分類と同じ）"
+                            },
+                            "to": {
+                              "type": "string",
+                              "description": "受け取る味方"
+                            },
+                            "el": {
+                              "enum": [
+                                "Aqua",
+                                "Ventus",
+                                "Lux",
+                                "Ignis",
+                                "Terra",
+                                "Umbra"
+                              ]
+                            },
+                            "stk": {
+                              "type": "number",
+                              "description": "重複できる数"
+                            },
+                            "v": {
+                              "type": "array",
+                              "items": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "off": {
+                        "type": "boolean",
+                        "description": "条件付き（既定では反映しない）"
+                      },
+                      "source": {
+                        "type": "array",
+                        "items": {
+                          "enum": [
+                            "game",
+                            "measured",
+                            "wiki_ja",
+                            "wiki_en",
+                            "interp",
+                            "calc",
+                            null
+                          ],
+                          "description": "game=ゲームの画面 / measured=実測 / wiki_ja・wiki_en=Wiki / interp=補間・推定 / calc=計算ツールに入っている値（出どころの記録なし） / null=分からない"
+                        },
+                        "description": "v の段階ごとの出どころ"
+                      },
+                      "missing": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "description": "v は Lv1〜5 の順"
+                }
+              }
+            }
+          },
+          "seenRank": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6,
+            "description": "計算ツールに入れたとき、画面で見ていた突破"
+          }
+        }
+      }
+    }
+  }
+}

@@ -39,8 +39,13 @@ Stella Sora（ステラソラ）のファンサイトどうしで使うための
 | `v1/trekkers.json` | 巡遊者（ID・日本語名・英語名・属性・レア度・クラス） | 41 |
 | `v1/potentials.json` | 素質（キー・枠・日本語名・英語名・数値） | 1312 |
 | `v1/effects.json` | 素質の効果の分類（計算ツールが使うもの。確かさつき） | 1312 |
+| `v1/records.json` | ロスレコ（基礎ステータス・サブの音符・コア効果は突破 I〜VI ごと・アシスト効果は Lv1〜5 ごとの数値と、段階ごとの出どころ） | 104 |
+| `v1/notes.json` | 音符（1Lvごとの効果） | 13 |
 | `schema/*.schema.json` | 上のファイルと編成データの形（JSON Schema） | |
 | `examples/build.json` | 編成データの例 | |
+| [`MISSING.md`](MISSING.md) | 足りないもの一覧（画面で確かめていない値・数値が無いもの。自動で作る） | |
+| `sources/confirmed-records.json` | ロスレコの値を画面で確かめた記録（手で書く） | |
+| `sources/record-ids.json` | ロスレコの名前とキーの対応（一度付けたキーは変えない） | |
 
 どのファイルも同じ形です：
 
@@ -75,8 +80,10 @@ Stella Sora（ステラソラ）のファンサイトどうしで使うための
 ### 出典と確かさ
 
 - `nums.source`、`effects` の `status` のように、値がどこから来たか・どれだけ確かかを書きます。
-- `source` の値：`game`（ゲームの画面）／`measured`（実測）／`wiki_ja`／`wiki_en`／`interp`（補間・推定）
-- 素質の数値は、ゲーム内で確認できるのは Lv1 と Lv6 だけです。`nums`（英語Wiki）は古い値が多いので、参考にしてください。
+- `source` の値：`game`（ゲームの画面）／`measured`（実測）／`wiki_ja`／`wiki_en`／`interp`（補間・推定）／`calc`（計算ツールに入っている値で、出どころの記録が無いもの）
+- ロスレコは、数値の段階ごと（突破 I〜VI、Lv1〜5）に出どころがあります。たとえば `"source": ["game", "interp", …]` は「突破 I は画面で確認、ほかは推定」です。
+- 基礎ステータスは突破で変わります。画面の値には、そのときの突破（`rank`）が付いています。
+- 素質の数値は、素質の一覧の画面で見えるのは Lv1 と Lv6 です。Lv2〜5・Lv7〜9 は星ノ塔の周回中の画面で見えますが、まだ集めきれていません。`nums`（英語Wiki）は古い値が多いので、参考にしてください。
 
 ## 編成データ（stellasora-build）
 
@@ -133,6 +140,19 @@ Stella Sora（ステラソラ）のファンサイトどうしで使うための
 - ロスレコの `rank`（1〜6）は、計算ノートの「突破 I〜VI」に入れます。
 - 巡遊者の `level` は使いません（Lv90 で計算します）。
 
+## 足りないものを集める
+
+[MISSING.md](MISSING.md) に、画面で確かめていない値と、数値が入っていないものの一覧があります。撮り方もそこに書いてあります。
+
+- スクショを送ってくれる方は、Issue に「どのロスレコ（素質）の・どの段階か」とスクショを付けてください。
+- 確かめ直すのは、公式のお知らせで、その巡遊者・ロスレコなどの変更が知らされたときだけです。
+
+受け取ったスクショは、次のように取り込みます。
+
+1. ロスレコは `sources/confirmed-records.json` に1行足す（どのロスレコの・どの部分の・どの段階を・いつ確かめたか）。値が違っていたら、計算ツールのデータを直す。
+2. `node tools/import_calc_records.js` で `v1/records.json` を作り直す。
+3. `python tools/missing.py` で `MISSING.md` を作り直す。
+
 ## 確かめ方
 
 ```
@@ -145,5 +165,5 @@ python tools/check.py
 ## 更新・修正
 
 - 間違いを見つけたら、Issue か Pull Request でお知らせください。ほかのサイトの方も歓迎です。
-- 今は、計算ツールのデータから `python tools/import_calc.py` で作っています。
+- 今は、計算ツールのデータから作っています。素質は `python tools/import_calc.py`、ロスレコと音符は `node tools/import_calc_records.js`（計算ツールのフォルダが隣にある前提）。
 - 更新の記録は [CHANGELOG.md](CHANGELOG.md) にあります。

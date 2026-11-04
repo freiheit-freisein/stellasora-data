@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "音符",
+  "description": "星ノ塔で集める音符と、1Lvごとの効果。",
+  "type": "object",
+  "required": [
+    "schema",
+    "items"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "license": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "strike",
+              "luck",
+              "burst",
+              "vital",
+              "focus",
+              "dex",
+              "ult",
+              "aqua",
+              "ventus",
+              "lux",
+              "ignis",
+              "terra",
+              "umbra"
+            ]
+          },
+          "ja": {
+            "type": "string"
+          },
+          "stat": {
+            "type": "string",
+            "description": "上がるもの（elemDmg は element の属性）"
+          },
+          "perLv": {
+            "type": "number",
+            "description": "1Lvごとの上がり方（0.003 = 0.3%）"
+          },
+          "element": {
+            "enum": [
+              "Aqua",
+              "Ventus",
+              "Lux",
+              "Ignis",
+              "Terra",
+              "Umbra"
+            ]
+          },
+          "source": {
+            "enum": [
+              "game",
+              "measured",
+              "wiki_ja",
+              "wiki_en",
+              "interp",
+              "calc",
+              null
+            ],
+            "description": "game=ゲームの画面 / measured=実測 / wiki_ja・wiki_en=Wiki / interp=補間・推定 / calc=計算ツールに入っている値（出どころの記録なし） / null=分からない"
+          }
+        }
+      }
+    }
+  }
+}

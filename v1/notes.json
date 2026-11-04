@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "updated": "2026-11-04",
+  "license": "CC-BY-4.0",
+  "source": "ゲームの画面（星ノ塔のバッグの「音符効果」）",
+  "items": [
+    {"id":"strike","ja":"強撃の音符","stat":"atkPct","perLv":0.003,"source":"game"},
+    {"id":"luck","ja":"幸運の音符","stat":"critRate","perLv":0.001,"source":"game"},
+    {"id":"burst","ja":"爆発の音符","stat":"critDmg","perLv":0.0046,"source":"game"},
+    {"id":"vital","ja":"体力の音符","stat":"hpPct","perLv":0.003,"source":"game"},
+    {"id":"focus","ja":"集中の音符","stat":"basicDmg","perLv":0.012,"source":"game"},
+    {"id":"dex","ja":"器用の音符","stat":"skillDmg","perLv":0.0046,"source":"game"},
+    {"id":"ult","ja":"必殺の音符","stat":"ultDmg","perLv":0.01,"source":"game"},
+    {"id":"aqua","ja":"水の音符","stat":"elemDmg","perLv":0.003,"source":"game","element":"Aqua"},
+    {"id":"ventus","ja":"風の音符","stat":"elemDmg","perLv":0.003,"source":"game","element":"Ventus"},
+    {"id":"lux","ja":"光の音符","element":"Lux"},
+    {"id":"ignis","ja":"火の音符","element":"Ignis"},
+    {"id":"terra","ja":"地の音符","element":"Terra"},
+    {"id":"umbra","ja":"闇の音符","element":"Umbra"}
+  ]
+}
