@@ -77,16 +77,16 @@ Stella Sora（ステラソラ）のファンサイトどうしで使うための
   "from": "https://example.com",
   "team": [
     {
-      "trekker": 112,
+      "trekker": 162,
       "copies": 5,
-      "potentials": [ { "id": "112:main:core:0" }, { "id": "112:main:sub:7", "lv": 6 } ],
+      "potentials": [ { "id": "162:main:core:0" }, { "id": "162:main:sub:7", "lv": 6 } ],
       "emblemTotal": { "resPen": 110, "critRate": 0.15 }
     },
     { "trekker": 115, "copies": 3 },
     { "name": "ティリア" }
   ],
   "records": { "main": [ { "id": "mirai", "copies": 5 } ] },
-  "meta": { "boss": "anaaki", "score": 2646192, "mvp": 112 }
+  "meta": { "boss": "kubo", "score": 2646192, "mvp": 162 }
 }
 ```
 
@@ -99,7 +99,27 @@ Stella Sora（ステラソラ）のファンサイトどうしで使うための
 | `emblemTotal` | 徽章の合計だけ（項目のキー → 値。割合は 0.15 = 15%）。1枠ずつが分からないときに使う |
 | `skills` | スキルLv（`basic` `main` `support` `ult`） |
 | `records` | ロスレコ（`main` `sub`）。`id` か `name`、`copies` |
-| `meta` | スコア・ボス・MVP・日付・元のURLなど。計算には使わないが、残したい情報 |
+| `meta` | スコア・ボス・MVP・日付・元のURLなど。計算には使わないが、残したい情報。`boss` は敵の名札（`stomp` `deep` `kubo` など）か名前 |
+
+### 巡遊者の計算ノートで開く
+
+次のどれかで読み込めます。読み込んだあと「読み込めたもの」「入れられなかったもの」の一覧が出ます。
+
+- URL：`https://sim.stella-tool.com/sim.html#b=<編成データ>`。`<編成データ>` は、JSON を UTF-8 にして Base64URL（`+` → `-`、`/` → `_`、末尾の `=` なし）にしたもの。リンクやボタンにすると、押した人の画面でそのまま開きます。
+
+  ```js
+  const b = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(build)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const url = "https://sim.stella-tool.com/sim.html#b=" + b;
+  ```
+
+- 「読み込む・作る」の画面の「ほかのサイトの編成データを読み込む」に、JSON を貼り付ける、または `.json` ファイルを選ぶ。
+
+計算ノートでの扱い：
+
+- 書いていない項目は、計算ノートの初期値になります（読み込む前の入力は使いません）。
+- `emblemTotal`（徽章の合計）は、徽章の枠を使わず（オフにして）、「その他」の加算の欄に入れます。スキル・素質のレベル上昇など、加算の欄に無い項目は入れられません。
+- ロスレコの `copies`（凸数 0〜5）は、計算ノートの「突破1〜6」として入れます。
+- 巡遊者の `level` は使いません（Lv90 で計算します）。
 
 ## 確かめ方
 

@@ -4,12 +4,12 @@
   "from": "https://sim.stella-tool.com",
   "team": [
     {
-      "trekker": 112,
+      "trekker": 162,
       "copies": 5,
       "potentials": [
-        { "id": "112:main:core:0" },
-        { "id": "112:main:core:1" },
-        { "id": "112:main:sub:7", "lv": 6 }
+        { "id": "162:main:core:0" },
+        { "id": "162:main:core:1" },
+        { "id": "162:main:sub:7", "lv": 6 }
       ],
       "emblemTotal": { "resPen": 110, "critRate": 0.15 }
     },
@@ -17,5 +17,5 @@
     { "name": "ティリア" }
   ],
   "records": { "main": [ { "id": "mirai", "copies": 5 } ] },
-  "meta": { "boss": "anaaki", "score": 2646192, "mvp": 112 }
+  "meta": { "boss": "kubo", "score": 2646192, "mvp": 162 }
 }
