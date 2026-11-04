@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "巡遊者",
+  "description": "巡遊者の一覧。id はゲームの素質プリセットコードに入っている巡遊者ID。",
+  "type": "object",
+  "required": [
+    "schema",
+    "items"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "license": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "巡遊者ID"
+          },
+          "ja": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "element": {
+            "enum": [
+              "Aqua",
+              "Ignis",
+              "Ventus",
+              "Terra",
+              "Lux",
+              "Umbra"
+            ],
+            "description": "属性（水・火・風・地・光・闇）"
+          },
+          "rarity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "class": {
+            "enum": [
+              "Vanguard",
+              "Versatile",
+              "Support"
+            ],
+            "description": "クラス（アタッカー・バランサー・サポーター）"
+          },
+          "deprecated": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

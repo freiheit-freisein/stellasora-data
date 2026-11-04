@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "素質",
+  "description": "素質の名前・枠・数値。説明文は含めない。",
+  "type": "object",
+  "required": [
+    "schema",
+    "items"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "license": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]+:(main|support):(core|sub):[0-9]+$",
+            "description": "巡遊者ID:役割:種類:枠"
+          },
+          "trekker": {
+            "type": "integer"
+          },
+          "role": {
+            "enum": [
+              "main",
+              "support"
+            ],
+            "description": "主力用・支援用"
+          },
+          "kind": {
+            "enum": [
+              "core",
+              "sub"
+            ],
+            "description": "コア素質・サブ素質"
+          },
+          "group": {
+            "enum": [
+              "build1",
+              "build2",
+              "common"
+            ],
+            "description": "ビルド1・ビルド2・汎用"
+          },
+          "order": {
+            "type": "integer",
+            "description": "画面での並び順"
+          },
+          "slot": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11,
+            "description": "プリセットコードの中の枠の番号（コア0〜3、サブ0〜11）"
+          },
+          "ja": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "tier": {
+            "enum": [
+              1,
+              2,
+              3
+            ],
+            "description": "英語Wikiの種類（1=コア、2=サブ、3=汎用）"
+          },
+          "nums": {
+            "type": "object",
+            "properties": {
+              "values": {
+                "type": "array",
+                "description": "説明文の数値。数値ごとに Lv1〜の配列"
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "game",
+                  "measured",
+                  "wiki_ja",
+                  "wiki_en",
+                  "interp"
+                ],
+                "description": "出典: game=ゲームの画面 / measured=実測 / wiki_ja / wiki_en / interp=補間・推定"
+              }
+            }
+          },
+          "deprecated": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

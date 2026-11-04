@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "素質の効果の分類",
+  "description": "計算ツール（stellasora-calc）が使う、素質の効果の分類。形の詳細は stellasora-calc の sim_pots.js の冒頭。",
+  "type": "object",
+  "required": [
+    "schema",
+    "items"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "license": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]+:(main|support):(core|sub):[0-9]+$",
+            "description": "巡遊者ID:役割:種類:枠"
+          },
+          "status": {
+            "enum": [
+              "confirmed",
+              "builtin",
+              "draft",
+              "review",
+              "none",
+              "unclassified"
+            ],
+            "description": "confirmed=確認済み / builtin=計算ツールに組み込み / draft=下書き / review=自動で一部だけ分類（要確認） / none=火力に影響しない / unclassified=未分類"
+          },
+          "e": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "k"
+              ],
+              "properties": {
+                "k": {
+                  "type": "string",
+                  "description": "効果の種類"
+                }
+              }
+            }
+          },
+          "off": {
+            "type": "boolean",
+            "description": "既定では反映しない"
+          },
+          "note": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string",
+            "description": "確かめた方法"
+          }
+        }
+      }
+    }
+  }
+}

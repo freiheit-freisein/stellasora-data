@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "編成データ（stellasora-build）",
+  "description": "サイトどうしで編成を受け渡す形。format と schema 以外はすべて省略してよい。",
+  "type": "object",
+  "required": [
+    "format",
+    "schema"
+  ],
+  "properties": {
+    "format": {
+      "const": "stellasora-build"
+    },
+    "schema": {
+      "const": 1
+    },
+    "from": {
+      "type": "string",
+      "description": "作ったサイトのURL"
+    },
+    "team": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "trekker": {
+            "type": "integer",
+            "description": "巡遊者ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "巡遊者IDが無いときの名前（日本語または英語）"
+          },
+          "level": {
+            "type": "integer"
+          },
+          "copies": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5,
+            "description": "凸数"
+          },
+          "potentials": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[0-9]+:(main|support):(core|sub):[0-9]+$",
+                  "description": "巡遊者ID:役割:種類:枠"
+                },
+                "role": {
+                  "enum": [
+                    "main",
+                    "support"
+                  ]
+                },
+                "kind": {
+                  "enum": [
+                    "core",
+                    "sub"
+                  ]
+                },
+                "slot": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "lv": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "emblems": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "triangle",
+                    "circle",
+                    "star"
+                  ],
+                  "description": "初級・中級・上級"
+                },
+                "slots": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "type": "string"
+                      },
+                      "q": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "number"
+                      },
+                      "target": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "emblemTotal": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "徽章の合計（項目のキー → 値）。1枠ずつが分からないときに使う"
+          },
+          "skills": {
+            "type": "object",
+            "properties": {
+              "basic": {
+                "type": "integer"
+              },
+              "main": {
+                "type": "integer"
+              },
+              "support": {
+                "type": "integer"
+              },
+              "ult": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      },
+      "description": "1人目が主力、2・3人目が支援"
+    },
+    "records": {
+      "type": "object",
+      "properties": {
+        "main": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "copies": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              }
+            }
+          }
+        },
+        "sub": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "copies": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              }
+            }
+          }
+        }
+      },
+      "description": "ロスレコ（メイン・サブ）"
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "boss": {
+          "type": "string"
+        },
+        "score": {
+          "type": "integer"
+        },
+        "mvp": {
+          "type": "integer"
+        },
+        "date": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "description": "計算には使わないが、受け渡しで残したい情報"
+    }
+  }
+}
