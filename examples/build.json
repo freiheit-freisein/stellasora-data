@@ -16,6 +16,6 @@
     { "trekker": 115, "copies": 3 },
     { "name": "ティリア" }
   ],
-  "records": { "main": [ { "id": "mirai", "copies": 5 } ] },
+  "records": { "main": [ { "id": "mirai", "rank": 6 } ] },
   "meta": { "boss": "kubo", "score": 2646192, "mvp": 162 }
 }

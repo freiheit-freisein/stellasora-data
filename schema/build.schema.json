@@ -154,10 +154,25 @@
               "name": {
                 "type": "string"
               },
-              "copies": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 5
+              "rank": {
+                "oneOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 6
+                  },
+                  {
+                    "enum": [
+                      "I",
+                      "II",
+                      "III",
+                      "IV",
+                      "V",
+                      "VI"
+                    ]
+                  }
+                ],
+                "description": "突破（ゲーム内の表記 I〜VI。データは 1〜6。ローマ数字の文字でもよい）"
               }
             }
           }
@@ -173,10 +188,25 @@
               "name": {
                 "type": "string"
               },
-              "copies": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 5
+              "rank": {
+                "oneOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 6
+                  },
+                  {
+                    "enum": [
+                      "I",
+                      "II",
+                      "III",
+                      "IV",
+                      "V",
+                      "VI"
+                    ]
+                  }
+                ],
+                "description": "突破（ゲーム内の表記 I〜VI。データは 1〜6。ローマ数字の文字でもよい）"
               }
             }
           }
