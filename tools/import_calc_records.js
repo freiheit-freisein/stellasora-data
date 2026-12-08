@@ -11,7 +11,8 @@ const today = new Date().toISOString().slice(0, 10);
 const ctx = { console };
 ctx.window = ctx; ctx.SIM = {};
 vm.createContext(ctx);
-for (const f of ["data.js", "data/lr_auto.js", "sim_lr.js"]) vm.runInContext(fs.readFileSync(path.join(CALC, f), "utf8"), ctx, { filename: f });
+// data/lr_new.js は、日本語Wikiにまだ無い新しいロスレコ（LR_AUTO に足す。2026-12-09 から）
+for (const f of ["est.js", "data.js", "data/lr_auto.js", "data/lr_new.js", "sim_lr.js"]) vm.runInContext(fs.readFileSync(path.join(CALC, f), "utf8"), ctx, { filename: f });
 const L = ctx.LOSTRECORDS, FX = ctx.SIM.LR_FX, AUTO = ctx.LR_AUTO, NOTES = ctx.NOTES;
 
 const EL = { 水: "Aqua", 風: "Ventus", 光: "Lux", 火: "Ignis", 地: "Terra", 闇: "Umbra" };
@@ -85,10 +86,12 @@ const records = L.map(r => {
     if (c && c.rank) s.rank = c.rank;
     out.stats.push(s);
   }
-  if (a && a.stats && Object.keys(a.stats).length) out.stats.push({ values: a.stats, source: "wiki_ja", note: "Wikiの値（突破・Lvは最大と見られる）" });
+  // data/lr_new.js のもの（seen あり）は、ゲームの画面と推定。Wiki の値ではない
+  const sn = a && a.seen;
+  if (a && a.stats && Object.keys(a.stats).length) out.stats.push(sn ? (sn.stats ? { values: a.stats, source: "game", rank: 6 } : { values: a.stats, source: "interp", note: "仮（同じ種類のロスレコの値。ゲームでは未確認）" }) : { values: a.stats, source: "wiki_ja", note: "Wikiの値（突破・Lvは最大と見られる）" });
   // サブに付けたときの音符
   const sub = (r.sub && r.sub.startNotes) || (a && a.sub) || [];
-  if (sub.length) out.sub = { notes: sub.map(x => ({ note: noteKey(x.note, r.name), lv: x.lv })).filter(x => x.note), source: confOf(r.id, "sub").length ? "game" : (r.auto ? "wiki_ja" : "calc") };
+  if (sub.length) out.sub = { notes: sub.map(x => ({ note: noteKey(x.note, r.name), lv: x.lv })).filter(x => x.note), source: confOf(r.id, "sub").length ? "game" : sn ? (sn.sub ? "game" : "interp") : (r.auto ? "wiki_ja" : "calc") };
   // コア効果（突破 1〜6）・アシスト効果（Lv1〜5）
   const coreOk = confOf(r.id, "core").flatMap(c => c.levels || []);
   if (fx && !fx.auto && !r.autoFx) {
@@ -101,6 +104,12 @@ const records = L.map(r => {
     }) };
     out.assists = (fx.assists || []).map(x => ({ id: x.id, ja: x.name, notes: x.notes.map(n => noteKey(n, r.name)), base: x.base,
       items: x.items.map(it => item(it, 5, "interp", confOf(r.id, "assist", x.id).flatMap(c => c.levels || []), r.name)) }));
+  } else if (sn && fx) {
+    // 画面で見た段だけ game、ほかは計算ノートの推定（sim_lr.js が est.js で埋めた値）で interp
+    const est = it => ({ off: it.off, skip: it.skip, e: (it.e || []).map(e => Object.assign({}, e, { v: lv => e.v(lv) / (e.stk || 1) })) });
+    out.core = { ja: a.coreName || r.name, items: fx.core.map(c => item(est(c), 6, "interp", sn.core || [], r.name)) };
+    out.assists = fx.assists.map(x => ({ id: x.id, ja: x.name, notes: x.notes.map(n => noteKey(n, r.name)).filter(Boolean), base: x.base,
+      items: x.items.map(it => item(est(it), 5, "interp", sn.assist || [], r.name)) }));
   } else if (a) {
     out.core = { ja: a.coreName || r.name, items: a.core.map(c => item(c, 6, "wiki_ja", coreOk, r.name)) };
     out.assists = a.assists.map(x => ({ id: x.id, ja: x.name, notes: x.notes.map(n => noteKey(n, r.name)).filter(Boolean), base: x.base,

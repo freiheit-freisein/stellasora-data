@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-11-04",
+  "updated": "2026-12-09",
   "license": "CC-BY-4.0",
   "source": "プリセット共有サイト（ID・名前）、英語Wiki（属性・レア度・クラス）",
   "items": [
@@ -18,6 +18,7 @@
     {"id":118,"ja":"クルニス","en":"Coronis","element":"Umbra","rarity":4,"class":"Versatile"},
     {"id":119,"ja":"ナノハ","en":"Nanoha","element":"Ventus","rarity":5,"class":"Vanguard"},
     {"id":120,"ja":"カナーチェ","en":"Canace","element":"Ventus","rarity":4,"class":"Versatile"},
+    {"id":121,"ja":"カエデ","en":"Kaede"},
     {"id":123,"ja":"アンズ","en":"Ann","element":"Ventus","rarity":4,"class":"Support"},
     {"id":125,"ja":"フリージア","en":"Freesia","element":"Aqua","rarity":5,"class":"Versatile"},
     {"id":126,"ja":"フローラ","en":"Flora","element":"Ignis","rarity":4,"class":"Support"},
@@ -44,6 +45,7 @@
     {"id":158,"ja":"ラール（聖夜）","en":"Snowish Laru","element":"Ignis","rarity":5,"class":"Versatile"},
     {"id":159,"ja":"クルニス（華服）","en":"Springseek Coronis","element":"Terra","rarity":5,"class":"Versatile"},
     {"id":160,"ja":"ウィロー（水着）","en":"Suntide Willow","element":"Aqua","rarity":5,"class":"Support"},
+    {"id":161,"ja":"スグハ","en":"Leafia"},
     {"id":162,"ja":"セイナ（原点）","en":"Firstlight Noya","element":"Lux","rarity":5,"class":"Vanguard"}
   ]
 }
